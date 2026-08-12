@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reddit Lead Magnet"
+  short_description: "Build branded Reddit research lead magnets"
+  default_prompt: "Use $reddit-lead-magnet to research a business, adapt the analysis to its real conversion event, and create a branded preview plus full report."
