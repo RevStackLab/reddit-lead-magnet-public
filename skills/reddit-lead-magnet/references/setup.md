@@ -2,13 +2,13 @@
 
 ## Check the environment first
 
-The tested path is Codex in the desktop app on macOS with authorized web access, Python 3.9+, PowerPoint editing/rendering, and PDF export. The bundled validators need only Python's standard library. Report creation also needs presentation/PDF tools supplied by your environment; those tools are not included in this repository. See TESTING.md for exact test details.
+The tested path is Codex in the desktop app on macOS with authorized web access, Python 3.9+, PowerPoint editing/rendering, and PDF export. The bundled validators need only Python's standard library. Report creation also needs presentation/PDF tools supplied by your environment; those tools are not included in this repository. The existing-export path was tested in Codex on macOS. Other environments need their own presentation/PDF tool check.
 
 If Codex cannot edit/render PowerPoint or export PDF, stop at the research plan and configure those capabilities before promising the report outputs. A plain chat-only environment is insufficient.
 
 ## Install and supply inputs
 
-Follow README.md to copy the full skill folder or use the skill installer. Supply a business URL, existing authorized export or collection authorization, research window, output folder, and optional competitor URLs/approved offer. Use one of the two starter prompts in README.md.
+Follow the repository README to copy the full skill folder or use the skill installer. Supply a business URL, existing authorized export or collection authorization, research window, output folder, and optional competitor URLs/approved offer. Use the starter prompt in the repository README.
 
 Before paid collection, review the charging unit, expected result count, estimated cost, deduplication, pilot size and hard cap. Approve the cap explicitly. No token or paid account is included.
 
@@ -21,7 +21,6 @@ Preserve excluded rows with reasons outside public source control. Topic shares 
 ## Validate from the repository root
 
 ```sh
-python3 -m unittest discover -s skills/reddit-lead-magnet/scripts -p 'test_*.py'
 python3 skills/reddit-lead-magnet/scripts/validate_report.py skills/reddit-lead-magnet/assets/locked-report-master-v1.pptx --structure-only
 python3 skills/reddit-lead-magnet/scripts/validate_dataset.py /absolute/path/to/included-research.csv
 python3 skills/reddit-lead-magnet/scripts/sync_chart_workbook.py /absolute/path/to/draft.pptx /absolute/path/to/report.pptx

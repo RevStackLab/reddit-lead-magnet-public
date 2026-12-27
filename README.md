@@ -1,16 +1,20 @@
 # Reddit Lead Magnet
 
-A Codex skill that turns public Reddit conversations into a branded buyer-research report.
+A reusable Codex skill for creating Reddit-based buyer-research reports and lead magnets.
 
-Give it a business website and authorized Reddit data. It compares what buyers are saying with the brand's current marketing, identifies useful questions and messaging gaps, and produces:
+I originally built this for outbound campaigns targeting paid ads agencies serving e-commerce brands, then expanded it into SaaS and other verticals. The idea was to show the agency something useful it could use to start conversations with its own ideal clients.
+
+## What it does
+
+Give it a business website and authorized Reddit data. It compares the brand's marketing with what people are saying on Reddit, identifies buyer questions and messaging gaps, and creates:
 
 - A one-page preview PDF
 - A seven-page report PDF and editable PowerPoint
 - Supporting research and source notes
 
-I originally built it to create something useful for a prospective client before a sales conversation, particularly for paid ads agencies working with e-commerce brands.
+You can attach your own intro offer to the report, such as creating ad concepts around the questions holding buyers up. Review and approve the offer before using it.
 
-## Get started
+## Install
 
 Ask Codex:
 
@@ -18,28 +22,44 @@ Ask Codex:
 Install the skill from https://github.com/RevStackLab/reddit-lead-magnet-public/tree/main/skills/reddit-lead-magnet
 ```
 
-Then give it a website:
+Or download **Code → Download ZIP** and copy the complete `skills/reddit-lead-magnet` folder into `$HOME/.agents/skills/`.
+
+## Use it
 
 ```text
-Use $reddit-lead-magnet for https://example.com. Check that you have the presentation/PDF tools needed, then plan the research and report. Use my authorized Reddit data or collection account. Ask me before spending money, and show me the proposed offer before putting it in the report.
+Use $reddit-lead-magnet for https://example.com. Check the business and available presentation/PDF tools, then plan the research and report. Use my authorized Reddit export or collection account. Ask before spending money, and show me the proposed offer before putting it in the PDF.
 ```
 
-Replace the example URL with the business you want to research. For manual installation, download **Code → Download ZIP** and copy the complete `skills/reddit-lead-magnet` folder into `$HOME/.agents/skills/`.
+Replace the example URL with the business you want to research.
 
 ## What you need
 
-Codex with local files, Python 3.9+, PowerPoint/PDF tools, and your own authorized Reddit export or collection account. The original collection workflow used [this Apify Actor](https://apify.com/harshmaur/reddit-scraper).
+- Codex with local file access, Python 3.9+, and PowerPoint/PDF tools
+- Your own authorized Reddit export or collection account
+- A business website URL
 
-The skill is free. Your AI services and any paid data collection have their own costs. This is an assisted workflow; the skill does not include a hosted app, collection account or PDF renderer.
+The original collection workflow used [this Apify Actor](https://apify.com/harshmaur/reddit-scraper). The skill is free; AI services and paid collection have separate costs. A collection account and report-rendering tools are not included.
 
-## Report format
+## What's in the skill
 
-![Blank report template preview](examples/template-preview.png)
+Everything needed for the workflow lives in [skills/reddit-lead-magnet](skills/reddit-lead-magnet):
 
-This is the blank template, not a finished case study. A real-website test using a historical Reddit export produced the report and PDF; the research remains private.
+- `SKILL.md` contains the workflow instructions.
+- `references/` contains the research, report and setup guides.
+- `scripts/` contains the data/report checks and chart-data helper.
+- `assets/` contains the report template and preview.
+- `agents/` contains the Codex display settings.
 
-## A few things to know
+[Detailed setup and troubleshooting](skills/reddit-lead-magnet/references/setup.md)
 
-The fixed format needs nine usable quote excerpts with at least five captured upvotes each, including two with ten or more. If the research is too thin, stop and report that rather than inventing evidence. Keep historical discussion labeled, review the sources, and approve any commercial offer before using it.
+## Report preview
 
-[Detailed setup and troubleshooting](docs/QUICKSTART.md) · [What was tested](docs/TESTING.md) · [MIT License](LICENSE)
+![Blank report template](skills/reddit-lead-magnet/assets/template-preview.png)
+
+This is the blank template. A real-website test using a historical Reddit export produced the report and PDF; private research is not included here.
+
+The fixed format needs nine usable quote excerpts with at least five captured upvotes each, including two with ten or more. If the data is too thin, report that rather than inventing evidence. Label historical discussion and review original sources before using the findings.
+
+## License
+
+[MIT](LICENSE). You can use and adapt the skill, including for commercial work, while preserving the license notice.
