@@ -6,7 +6,7 @@ Use public Reddit posts and comments relevant to the brand, product, competitors
 
 Use an authorized existing collection method. The workflow was developed with the `harshmaur/reddit-scraper` Actor on Apify; read `apify-collection.md` when reproducing that setup. Users must supply their own Apify account and authorization. A stated spend cap is a hard ceiling. Track collection cost internally, but never show collection tools or internal cost in the client-facing report.
 
-For a useful front-end report, target 100-250 relevant records across at least 10 threads and several communities. A smaller sample can still work when direct discussion is sparse, but describe it as a focused sample and avoid precise population claims.
+For a useful front-end report, target 100-250 relevant records across at least 10 threads and several communities. A smaller sample can support a focused analysis, but the fixed seven-page report still requires the quote evidence below. Describe focused samples accurately and avoid precise population claims.
 
 ## Query groups
 
@@ -38,7 +38,7 @@ Store one post or comment per row with these columns:
 - `competitorsMentioned`
 - `quoteCandidate`
 
-Use semicolon-separated values for multi-label fields. Keep booleans explicit.
+Use semicolon-separated values for multi-label fields. Use `post` or `comment` for recordType, integer captured scores for upvotes, an ISO date/time for createdAt, a public Reddit post/comment URL for url, and a nonblank description for sourceWindow. Keep booleans explicit (`true` or `false`; the validator also accepts yes/no and 1/0). A review result blocks analysis counts until invalid values and duplicate text/source URLs are resolved; retain excluded originals separately for provenance. The validator checks data shape, not source authenticity or relevance.
 
 ## Cleaning
 
@@ -68,9 +68,8 @@ Compare these findings with the current site. Credit existing strengths before r
 
 - Quote verbatim. Use a contiguous excerpt when the full comment is too long.
 - Never merge comments or correct the user's wording beyond normalizing repeated whitespace.
-- Prefer comments with at least five captured upvotes.
-- When the cleaned dataset contains at least ten eligible comments with five or more upvotes, use only comments with five or more upvotes. If no stronger comment supports a secondary point, leave the quote out or ask the user to approve an exception.
-- Include at least two clearly high-signal comments with ten or more upvotes where the data allows.
+- The fixed report requires nine displayed quote metadata lines. Each displayed quote must have at least five captured upvotes, and at least two must have ten or more.
+- Confirm this evidence is available before report production. If it is not, stop and report insufficient evidence. Do not fabricate evidence or bypass the validator. A different report format requires separate explicit approval; it is outside this locked-template workflow.
 - Never use a lower-upvote comment on the preview or primary-opportunity page.
 - Avoid comments that rely on unverified health claims as proof.
 - Display `u/username · r/community · N upvotes · Mon YYYY`.

@@ -1,6 +1,6 @@
 {
-  "templateVersion": "locked-report-master-v1",
-  "masterSha256": "4b216e506f2111c66a04a6482dc164b8264e26cc8c01b5f4be0d456a9da466a8",
+  "templateVersion": "locked-report-master-v1.0.1",
+  "masterSha256": "5a6e2335d9adabeb1577cced98ba3f95346fda200f0d4dfbe6159c3360474356",
   "pageCount": 7,
   "pageRoles": [
     "Executive preview",
@@ -12,13 +12,34 @@
     "Path forward and CTA"
   ],
   "requiredMarkers": {
-    "1": ["REDDIT VOICE OF CUSTOMER"],
-    "2": ["WHAT BUYERS DISCUSS", "02"],
-    "3": ["BIGGEST OPPORTUNITY", "03"],
-    "4": ["DOUBLE DOWN ON", "04"],
-    "5": ["AFTER ", "05"],
-    "6": ["WHAT TO KEEP + WHAT TO ADD", "06"],
-    "7": ["PATH FORWARD", "07", "7-DAY OFFER"]
+    "1": [
+      "REDDIT VOICE OF CUSTOMER"
+    ],
+    "2": [
+      "WHAT BUYERS DISCUSS",
+      "02"
+    ],
+    "3": [
+      "BIGGEST OPPORTUNITY",
+      "03"
+    ],
+    "4": [
+      "DOUBLE DOWN ON",
+      "04"
+    ],
+    "5": [
+      "AFTER ",
+      "05"
+    ],
+    "6": [
+      "WHAT TO KEEP + WHAT TO ADD",
+      "06"
+    ],
+    "7": [
+      "PATH FORWARD",
+      "07",
+      "7-DAY OFFER"
+    ]
   },
   "allowedMutations": [
     "visible text within the copy limits",
@@ -40,41 +61,335 @@
   "minimumQuoteUpvotes": 5,
   "minimumTenPlusQuotes": 2,
   "copyLimits": [
-    {"slide": 1, "bbox": [58, 150, 620, 146], "role": "headline", "maxChars": 80},
-    {"slide": 1, "bbox": [58, 320, 610, 78], "role": "subtitle", "maxChars": 135},
-    {"slide": 1, "bbox": [82, 480, 566, 46], "role": "recommendation", "maxChars": 110},
-    {"slide": 1, "bbox": [58, 665, 650, 19], "role": "source line", "maxChars": 145},
-
-    {"slide": 2, "bbox": [54, 82, 1168, 58], "role": "headline", "maxChars": 68},
-    {"slide": 2, "bbox": [54, 143, 620, 26], "role": "action", "maxChars": 100},
-    {"slide": 2, "bbox": [804, 200, 402, 131], "role": "quote one", "maxChars": 180},
-    {"slide": 2, "bbox": [804, 406, 402, 140], "role": "quote two", "maxChars": 185},
-
-    {"slide": 3, "bbox": [54, 82, 1168, 58], "role": "headline", "maxChars": 70},
-    {"slide": 3, "bbox": [54, 143, 620, 28], "role": "subtitle", "maxChars": 105},
-    {"slide": 3, "bbox": [98, 207, 612, 106], "role": "quote one", "maxChars": 210},
-    {"slide": 3, "bbox": [98, 406, 612, 94], "role": "quote two", "maxChars": 120},
-    {"slide": 3, "bbox": [796, 258, 374, 88], "role": "action headline", "maxChars": 40},
-
-    {"slide": 4, "bbox": [54, 82, 1168, 58], "role": "headline", "maxChars": 75},
-    {"slide": 4, "bbox": [54, 143, 850, 28], "role": "subtitle", "maxChars": 110},
-    {"slide": 4, "bbox": [488, 194, 698, 109], "role": "quote one", "maxChars": 260},
-    {"slide": 4, "bbox": [488, 389, 698, 82], "role": "quote two", "maxChars": 180},
-    {"slide": 4, "bbox": [476, 580, 682, 42], "role": "action", "maxChars": 135},
-
-    {"slide": 5, "bbox": [54, 82, 1168, 58], "role": "headline", "maxChars": 60},
-    {"slide": 5, "bbox": [54, 143, 880, 28], "role": "subtitle", "maxChars": 110},
-    {"slide": 5, "bbox": [111, 283, 270, 195], "role": "quote one", "maxChars": 260},
-    {"slide": 5, "bbox": [502, 283, 270, 195], "role": "quote two", "maxChars": 260},
-    {"slide": 5, "bbox": [893, 283, 270, 195], "role": "quote three", "maxChars": 260},
-    {"slide": 5, "bbox": [82, 613, 1080, 24], "role": "action", "maxChars": 130},
-
-    {"slide": 6, "bbox": [54, 82, 1168, 58], "role": "headline", "maxChars": 75},
-    {"slide": 6, "bbox": [54, 143, 1140, 52], "role": "subtitle", "maxChars": 150},
-    {"slide": 6, "bbox": [78, 628, 1120, 22], "role": "decision", "maxChars": 105},
-
-    {"slide": 7, "bbox": [54, 82, 1168, 58], "role": "headline", "maxChars": 82},
-    {"slide": 7, "bbox": [54, 143, 1080, 28], "role": "subtitle", "maxChars": 125},
-    {"slide": 7, "bbox": [80, 619, 1120, 40], "role": "offer", "maxChars": 210}
+    {
+      "slide": 1,
+      "bbox": [
+        58,
+        150,
+        620,
+        146
+      ],
+      "role": "headline",
+      "maxChars": 80
+    },
+    {
+      "slide": 1,
+      "bbox": [
+        58,
+        320,
+        610,
+        78
+      ],
+      "role": "subtitle",
+      "maxChars": 135
+    },
+    {
+      "slide": 1,
+      "bbox": [
+        82,
+        480,
+        566,
+        46
+      ],
+      "role": "recommendation",
+      "maxChars": 110
+    },
+    {
+      "slide": 1,
+      "bbox": [
+        58,
+        665,
+        650,
+        19
+      ],
+      "role": "source line",
+      "maxChars": 145
+    },
+    {
+      "slide": 2,
+      "bbox": [
+        54,
+        82,
+        1168,
+        58
+      ],
+      "role": "headline",
+      "maxChars": 68
+    },
+    {
+      "slide": 2,
+      "bbox": [
+        54,
+        143,
+        620,
+        26
+      ],
+      "role": "action",
+      "maxChars": 100
+    },
+    {
+      "slide": 2,
+      "bbox": [
+        804,
+        200,
+        402,
+        131
+      ],
+      "role": "quote one",
+      "maxChars": 180
+    },
+    {
+      "slide": 2,
+      "bbox": [
+        804,
+        406,
+        402,
+        140
+      ],
+      "role": "quote two",
+      "maxChars": 185
+    },
+    {
+      "slide": 3,
+      "bbox": [
+        54,
+        82,
+        1168,
+        58
+      ],
+      "role": "headline",
+      "maxChars": 70
+    },
+    {
+      "slide": 3,
+      "bbox": [
+        54,
+        143,
+        620,
+        28
+      ],
+      "role": "subtitle",
+      "maxChars": 105
+    },
+    {
+      "slide": 3,
+      "bbox": [
+        98,
+        207,
+        612,
+        106
+      ],
+      "role": "quote one",
+      "maxChars": 210
+    },
+    {
+      "slide": 3,
+      "bbox": [
+        98,
+        406,
+        612,
+        94
+      ],
+      "role": "quote two",
+      "maxChars": 120
+    },
+    {
+      "slide": 3,
+      "bbox": [
+        796,
+        258,
+        374,
+        88
+      ],
+      "role": "action headline",
+      "maxChars": 40
+    },
+    {
+      "slide": 4,
+      "bbox": [
+        54,
+        82,
+        1168,
+        58
+      ],
+      "role": "headline",
+      "maxChars": 75
+    },
+    {
+      "slide": 4,
+      "bbox": [
+        54,
+        143,
+        850,
+        28
+      ],
+      "role": "subtitle",
+      "maxChars": 110
+    },
+    {
+      "slide": 4,
+      "bbox": [
+        488,
+        194,
+        698,
+        109
+      ],
+      "role": "quote one",
+      "maxChars": 260
+    },
+    {
+      "slide": 4,
+      "bbox": [
+        488,
+        389,
+        698,
+        82
+      ],
+      "role": "quote two",
+      "maxChars": 180
+    },
+    {
+      "slide": 4,
+      "bbox": [
+        476,
+        580,
+        682,
+        42
+      ],
+      "role": "action",
+      "maxChars": 135
+    },
+    {
+      "slide": 5,
+      "bbox": [
+        54,
+        82,
+        1168,
+        58
+      ],
+      "role": "headline",
+      "maxChars": 60
+    },
+    {
+      "slide": 5,
+      "bbox": [
+        54,
+        143,
+        880,
+        28
+      ],
+      "role": "subtitle",
+      "maxChars": 110
+    },
+    {
+      "slide": 5,
+      "bbox": [
+        111,
+        283,
+        270,
+        195
+      ],
+      "role": "quote one",
+      "maxChars": 260
+    },
+    {
+      "slide": 5,
+      "bbox": [
+        502,
+        283,
+        270,
+        195
+      ],
+      "role": "quote two",
+      "maxChars": 260
+    },
+    {
+      "slide": 5,
+      "bbox": [
+        893,
+        283,
+        270,
+        195
+      ],
+      "role": "quote three",
+      "maxChars": 260
+    },
+    {
+      "slide": 5,
+      "bbox": [
+        82,
+        613,
+        1080,
+        24
+      ],
+      "role": "action",
+      "maxChars": 130
+    },
+    {
+      "slide": 6,
+      "bbox": [
+        54,
+        82,
+        1168,
+        58
+      ],
+      "role": "headline",
+      "maxChars": 75
+    },
+    {
+      "slide": 6,
+      "bbox": [
+        54,
+        143,
+        1140,
+        52
+      ],
+      "role": "subtitle",
+      "maxChars": 150
+    },
+    {
+      "slide": 6,
+      "bbox": [
+        78,
+        628,
+        1120,
+        22
+      ],
+      "role": "decision",
+      "maxChars": 105
+    },
+    {
+      "slide": 7,
+      "bbox": [
+        54,
+        82,
+        1168,
+        58
+      ],
+      "role": "headline",
+      "maxChars": 82
+    },
+    {
+      "slide": 7,
+      "bbox": [
+        54,
+        143,
+        1080,
+        28
+      ],
+      "role": "subtitle",
+      "maxChars": 125
+    },
+    {
+      "slide": 7,
+      "bbox": [
+        80,
+        619,
+        1120,
+        40
+      ],
+      "role": "offer",
+      "maxChars": 210
+    }
   ]
 }

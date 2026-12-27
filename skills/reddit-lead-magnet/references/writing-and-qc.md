@@ -48,7 +48,7 @@ Confirm:
 - Topic counts match the cleaned dataset.
 - Every quote is exact and traceable to one dataset row.
 - Every quote shows username, subreddit, upvotes, and date.
-- Every quote meets the five-upvote rule when the dataset contains at least ten eligible five-plus-upvote comments.
+- The fixed report has nine quote metadata lines, every displayed quote has at least five captured upvotes, and at least two have ten or more. Insufficient evidence stops report production.
 - The report does not convert user-reported health outcomes into product facts.
 - The offer defines the deliverable, time window, agreed metric, and no-pay condition.
 - No client-facing text names the collection method or internal cost.
@@ -57,7 +57,9 @@ Confirm:
 
 Render and inspect every slide individually at full size. Then export the PDF, render every PDF page, and inspect again.
 
-Before rendering, run:
+Before rendering, compare the chart categories, series title, and numeric shares with the cleaned research counts and denominator. If the exported chart has cached references to an embedded XLSX workbook, run `python3 scripts/sync_chart_workbook.py <exported.pptx> <new-synced.pptx>` and use the new file. Verify every referenced workbook cell matches the chart cache exactly, including numeric precision. The script synchronizes already-verified caches; it does not establish that research counts are correct. Literal-only charts have no backing workbook to synchronize.
+
+Then run:
 
 `python scripts/validate_report.py <final.pptx>`
 
@@ -78,7 +80,7 @@ Run the presentation overflow test after the template validator. Fix failures be
 Use this release sequence:
 
 1. Pass the dataset validator.
-2. Pass the locked-template validator.
+2. Verify chart counts against research, synchronize any embedded workbook from the verified chart caches, and pass the locked-template validator.
 3. Pass the presentation overflow test.
 4. Render and inspect all seven PPTX pages.
 5. Export and render the PDF.

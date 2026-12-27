@@ -9,7 +9,7 @@ import json
 import re
 import sys
 import zipfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from xml.etree import ElementTree as ET
 
 
@@ -67,10 +67,37 @@ def load_pptx(path: Path) -> dict:
             raise ValueError("Missing slide size")
         slide_size = (int(size.get("cx", "0")), int(size.get("cy", "0")))
 
-        slide_names = sorted(
-            (name for name in names if re.fullmatch(r"ppt/slides/slide\d+\.xml", name)),
-            key=slide_number,
-        )
+        # Presentation order is defined by relationship IDs, not slide filenames.
+        rels_name = "ppt/_rels/presentation.xml.rels"
+        if rels_name not in names:
+            raise ValueError("Missing presentation relationships")
+        relationships = ET.fromstring(archive.read(rels_name))
+        slide_relationships = {}
+        for relationship in relationships:
+            if not relationship.get("Type", "").endswith("/slide"):
+                continue
+            if relationship.get("TargetMode") == "External":
+                raise ValueError("External slide relationship is not supported")
+            target = relationship.get("Target", "")
+            path = PurePosixPath(target.lstrip("/")) if target.startswith("/") else PurePosixPath("ppt") / target
+            if ".." in path.parts:
+                raise ValueError("Invalid slide relationship target")
+            slide_relationships[relationship.get("Id")] = str(path)
+        slide_ids = presentation.find("p:sldIdLst", NS)
+        if slide_ids is None:
+            raise ValueError("Missing presentation slide order")
+        slide_names = []
+        for slide_id in slide_ids:
+            relationship_id = slide_id.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id")
+            name = slide_relationships.get(relationship_id)
+            if not name or name not in names:
+                raise ValueError("Slide order references a missing slide")
+            if name in slide_names:
+                raise ValueError("Slide order contains a repeated slide")
+            slide_names.append(name)
+        packaged_slides = {name for name in names if re.fullmatch(r"ppt/slides/slide\d+\.xml", name)}
+        if set(slide_names) != packaged_slides:
+            raise ValueError("Slide order and packaged slides do not match")
         slides = []
         for name in slide_names:
             root = ET.fromstring(archive.read(name))

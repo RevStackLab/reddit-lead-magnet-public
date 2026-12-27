@@ -25,3 +25,10 @@ Exclude NSFW material unless the user explicitly requests and authorizes it. Use
 ## Portability
 
 Users may substitute another authorized Reddit collection method. Keep the normalized dataset schema and quality rules in `research-protocol.md` unchanged so downstream analysis and report validation remain consistent.
+
+
+## Current provider checks
+
+The linked Actor page was reachable on December 27, 2026. Check its live input schema and pricing before every paid run. The documented post limit applies per keyword/link, not to the entire run; calculate the total ceiling across terms and comment depth. Do not use a per-term limit as a total budget control.
+
+Current Actor output uses fields such as dataType, authorName, communityName, body, postUrl, upVotes, and separate comment score/date fields. Inspect actual returned rows and normalize them to research-protocol.md; do not assume Actor field names already match the report CSV. Provider availability and documentation review are not a successful live collection test.

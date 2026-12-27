@@ -26,7 +26,7 @@ Read the following references completely:
 - `references/template-contract-v1.json` before editing the locked presentation.
 - `references/writing-and-qc.md` before final copy and QA.
 
-Use the presentations, PDF, and spreadsheet skills whenever their artifact types are created or edited. Follow their rendering and validation requirements.
+Use available presentation, PDF, and spreadsheet skills or equivalent authorized tooling for each artifact type. Before collecting data or promising outputs, confirm that the environment can edit the locked PPTX, export PDFs, render every page, and inspect spreadsheet-backed chart data. If a required tool is unavailable, report the missing capability and stop before paid collection. Follow the available tools’ rendering and validation requirements.
 
 ## Workflow
 
@@ -41,11 +41,11 @@ Use the presentations, PDF, and spreadsheet skills whenever their artifact types
    - how to strengthen that position;
    - the single clearest commercial opportunity;
    - what should change near the buying decision.
-8. Select exact Reddit comments as evidence. When the dataset contains at least ten eligible comments with five or more upvotes, use only comments with five or more upvotes unless the user explicitly approves an exception.
+8. Select exact Reddit comments as evidence. The fixed report requires nine displayed quote metadata lines, each with at least five captured upvotes, including at least two with ten or more. Check evidence availability before producing the report. If the available evidence cannot meet these requirements, stop and report insufficient evidence; do not invent quotes, scores, or exceptions.
 9. Write the seven-page narrative from `references/report-spec.md`. Give every page one clear action, recommendation, or decision.
 10. Clone `assets/locked-report-master-v1.pptx`. Never start from a blank deck, a previous brand's deck, or a newly improvised design. Replace only the whitelisted content defined in `references/template-contract-v1.json`.
 11. Apply authentic brand assets and colors without moving, resizing, adding, deleting, or restyling template elements. Adapt decision language to the business model without changing the layout. Do not create speculative finished ad creative unless the user explicitly requests it.
-12. Run `scripts/validate_report.py <final.pptx>`. Treat any failure as a hard stop. Fix the content or restore the locked template; never bypass the validator.
+12. After presentation export, check the chart’s actual categories, series title, and numeric values against the cleaned research counts and denominator. When the chart uses cached references to an embedded XLSX, run `python3 scripts/sync_chart_workbook.py <exported.pptx> <new-synced.pptx>` to synchronize its existing backing cells from those already-verified caches. This standard-library script writes a new file, preserves cell styles and unrelated data/formulas, and stops on unsupported references or formula overwrites. Recheck that cache strings and embedded backing cells agree. A chart using only literal data has no backing workbook to synchronize. Then run `scripts/validate_report.py <final.pptx>`. Treat any failure as a hard stop. Fix the content or restore the locked template; never bypass the validator.
 13. Export the one-page preview, full PDF, editable PPTX, research CSV/workbook, data-source note, QC log, and download bundle.
 14. Render and inspect every slide and every PDF page. Revise until all QC gates pass.
 
@@ -61,7 +61,7 @@ Use the presentations, PDF, and spreadsheet skills whenever their artifact types
 - Do not add defensive methodology or caveat pages. Include only limitations that materially change a decision.
 - Treat health, financial, legal, performance, and other user-reported outcomes as customer language, not verified facts or advertising claims.
 - Do not claim a creative will win unless the guarantee defines the control, metric, budget, audience, and attribution window.
-- Record `locked-report-master-v1` in the QC log.
+- Record `locked-report-master-v1.0.1` in the QC log. The asset filename remains `locked-report-master-v1.pptx`; version 1.0.1 repairs its raster image fallbacks without changing the design.
 - Reject any request or implementation that silently changes the seven page types, page order, element geometry, typography, quote treatment, table structure, or CTA placement. Obtain explicit user approval for a new master version instead.
 
 ## Front-end offer
