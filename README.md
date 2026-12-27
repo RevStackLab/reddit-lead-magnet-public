@@ -1,77 +1,45 @@
-# Reddit Voice-of-Customer Lead Magnet
+# Reddit Lead Magnet
 
-A Codex skill that turns public Reddit discussion into a branded buyer-research report.
+A Codex skill that turns public Reddit conversations into a branded buyer-research report.
 
-Give it a business website and authorized Reddit data. It compares what buyers value, question, and struggle with against the business's current messaging, then produces a one-page preview, seven-page report, editable PowerPoint, and supporting research files.
+Give it a business website and authorized Reddit data. It compares what buyers are saying with the brand's current marketing, identifies useful questions and messaging gaps, and produces:
 
-I built it to create something useful for a prospective client before a sales conversation. This package shares the instructions, fixed report template, and Python quality checks behind that process.
+- A one-page preview PDF
+- A seven-page report PDF and editable PowerPoint
+- Supporting research and source notes
 
-## See the format
+I originally built it to create something useful for a prospective client before a sales conversation, particularly for paid ads agencies working with e-commerce brands.
 
-![Blank report template preview](examples/template-preview.png)
+## Get started
 
-This is the neutral blank template, not customer research or a case study. The seven-page PowerPoint master is included in the skill. An independent real-website test was completed using a historical authorized Reddit export; its research files are deliberately excluded from this public package. See [TESTING.md](TESTING.md) for what was tested and what was not.
-
-## What you need
-
-- Codex with local file access, Python 3.9+, authorized website/data access, and tools that can edit and render PowerPoint and export PDF.
-- Your own Reddit export, or your own authorized collection account with a budget you approve before collection.
-- A business website URL and optional competitor URLs.
-
-This is an assisted research workflow, not a hosted app or one-command generator. The included Python scripts validate files; they do not collect data or render reports. The skill is free under MIT; AI services and paid collection have separate costs.
-
-## Install
-
-Download this repository using **Code → Download ZIP** and extract it. Copy the complete `skills/reddit-lead-magnet` directory into:
-
-```text
-$HOME/.agents/skills/reddit-lead-magnet
-```
-
-Keep `SKILL.md`, `assets`, `references`, `scripts`, and `agents` together. If you already have a skill with this name, preserve that copy before replacing it.
-
-Alternatively, ask Codex's skill installer:
+Ask Codex:
 
 ```text
 Install the skill from https://github.com/RevStackLab/reddit-lead-magnet-public/tree/main/skills/reddit-lead-magnet
 ```
 
-If the skill does not appear, restart Codex. [Official skill setup guidance](https://learn.chatgpt.com/docs/build-skills).
-
-## Try it
-
-### With an existing export
+Then give it a website:
 
 ```text
-Use $reddit-lead-magnet for https://example.com with my authorized Reddit export at [file path]. Spend $0 on new collection. First check the required columns, relevance, available quotes, and PowerPoint/PDF tools. Show me the scope and proposed CTA, then create the preview, full PDF, editable PPTX, and research bundle. Stop if the evidence is insufficient; do not invent quotes or scores.
+Use $reddit-lead-magnet for https://example.com. Check that you have the presentation/PDF tools needed, then plan the research and report. Use my authorized Reddit data or collection account. Ask me before spending money, and show me the proposed offer before putting it in the report.
 ```
 
-Replace the example URL and file path with your inputs.
+Replace the example URL with the business you want to research. For manual installation, download **Code → Download ZIP** and copy the complete `skills/reddit-lead-magnet` folder into `$HOME/.agents/skills/`.
 
-### With your own collection account
+## What you need
 
-```text
-Use $reddit-lead-magnet for https://example.com. First inspect the business, check the report tools, and propose a bounded Reddit collection plan using my authorized account. Show expected results, costs, deduplication, and a small pilot. Ask me to approve a hard spend cap before any paid request. Then review the evidence and proposed CTA before producing the report.
-```
+Codex with local files, Python 3.9+, PowerPoint/PDF tools, and your own authorized Reddit export or collection account. The original collection workflow used [this Apify Actor](https://apify.com/harshmaur/reddit-scraper).
 
-## How it works
+The skill is free. Your AI services and any paid data collection have their own costs. This is an assisted workflow; the skill does not include a hosted app, collection account or PDF renderer.
 
-1. Review the business website, conversion point, branding, and current messages.
-2. Collect or load relevant public Reddit posts/comments through an authorized method. The original workflow used [harshmaur/reddit-scraper on Apify](https://apify.com/harshmaur/reddit-scraper); bring your own account and verify current pricing.
-3. Clean and review the evidence, including duplicates, promotional risk, dates, and exact quotes.
-4. Compare buyer language with the website and choose one practical opportunity to test.
-5. Fill the included seven-page template, validate it, render every page, and export the report bundle.
+## Report format
 
-## Evidence and output limits
+![Blank report template preview](examples/template-preview.png)
 
-The fixed template requires nine displayed quote metadata lines, all with at least five captured upvotes; at least two must have ten or more. If the data cannot support that format, stop and report insufficient evidence. Upvotes are captured observations, not proof of authenticity or representativeness. Never fabricate or inflate evidence.
+This is the blank template, not a finished case study. A real-website test using a historical Reddit export produced the report and PDF; the research remains private.
 
-Older discussion must be labeled historical. User-reported outcomes are customer language, not verified medical, financial, legal, or performance claims. Review commercial CTAs and any guarantee before using them.
+## A few things to know
 
-Read [QUICKSTART.md](QUICKSTART.md) for validation commands and troubleshooting. Read [TESTING.md](TESTING.md) for the tested environment and limits.
+The fixed format needs nine usable quote excerpts with at least five captured upvotes each, including two with ten or more. If the research is too thin, stop and report that rather than inventing evidence. Keep historical discussion labeled, review the sources, and approve any commercial offer before using it.
 
-## Share or contribute
-
-Share this repository link so people get the setup instructions as well as the download. A ready-to-edit community introduction is in [COMMUNITY_NOTE.md](COMMUNITY_NOTE.md). Do not publish your credentials or completed client/prospect research in issues or contributions.
-
-[Release notes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT License](LICENSE)
+[Detailed setup and troubleshooting](docs/QUICKSTART.md) · [What was tested](docs/TESTING.md) · [MIT License](LICENSE)

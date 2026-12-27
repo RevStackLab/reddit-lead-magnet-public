@@ -1,4 +1,4 @@
-# Community note
+# Example community note
 
 I built a Codex skill that turns public Reddit conversations into a buyer-research report.
 
